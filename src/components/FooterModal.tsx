@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { X } from 'lucide-react';
 import type { Language } from '../types/zakat';
 
@@ -11,6 +11,15 @@ interface FooterModalProps {
 }
 
 export const FooterModal: React.FC<FooterModalProps> = ({ topic, onClose, lang }) => {
+  useEffect(() => {
+    if (!topic) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [topic, onClose]);
+
   if (!topic) return null;
 
   const content = {
@@ -45,16 +54,27 @@ export const FooterModal: React.FC<FooterModalProps> = ({ topic, onClose, lang }
   }[topic];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 backdrop-blur-sm p-4">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="footer-modal-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4"
+    >
       <div className="glass-card bg-white/95 max-w-lg w-full p-5 sm:p-6 shadow-2xl">
         <div className="flex items-center justify-between pb-3 border-b border-slate-200/70 mb-4">
-          <h3 className="text-base font-bold text-slate-800">{content.title}</h3>
+          <h3 id="footer-modal-title" className="text-base font-bold text-slate-800">
+            {content.title}
+          </h3>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 cursor-pointer"
+            aria-label={lang === 'bn' ? 'বন্ধ করুন' : 'Close dialog'}
+            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl hover:bg-slate-100 text-slate-500 cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
         <p className="text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line">

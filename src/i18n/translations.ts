@@ -41,8 +41,7 @@ export const TRANSLATIONS = {
     chartDistributed: 'Zakat Distributed',
     periodMonth: 'Month',
     periodYear: 'Year',
-    hawlAlertTitle: 'Hawl Completion Alert',
-    hawlAlertText: 'lunar year (Hawl) is completing soon or has matured.',
+    hawlAlertTitle: 'Hawl & Zakat Status Alert',
     // Calculator
     calcTitle: 'Zakat Hishab Calculator',
     calcSubtitle: 'Step-by-step zakatable wealth & Hawl assessment',
@@ -97,6 +96,7 @@ export const TRANSLATIONS = {
     footerFaq: 'FAQ',
     footerDocs: 'Docs',
     footerContact: 'Contact',
+    copyright: '© 2026 Zakat Hishab',
   },
   bn: {
     brandName: 'যাকাত হিসাব',
@@ -138,8 +138,7 @@ export const TRANSLATIONS = {
     chartDistributed: 'যাকাত বণ্টন',
     periodMonth: 'মাস',
     periodYear: 'বছর',
-    hawlAlertTitle: 'হাওল পূর্ণ হওয়ার সতর্কবার্তা',
-    hawlAlertText: 'এর ১ হিজরি বছর (হাওল) শীঘ্রই পূর্ণ হতে যাচ্ছে বা পূর্ণ হয়েছে।',
+    hawlAlertTitle: 'হাওল ও যাকাত সতর্কবার্তা',
     // Calculator
     calcTitle: 'যাকাত হিসাব ক্যালকুলেটর',
     calcSubtitle: 'ধাপে ধাপে যাকাতযোগ্য সম্পদ ও হাওল যাচাই করুন',
@@ -194,9 +193,24 @@ export const TRANSLATIONS = {
     footerFaq: 'জিজ্ঞাসা',
     footerDocs: 'নথিপত্র',
     footerContact: 'যোগাযোগ',
+    copyright: '© ২০২৬ যাকাত হিসাব',
   },
 } as const;
 
 export function t(lang: Language, key: keyof typeof TRANSLATIONS.en): string {
   return TRANSLATIONS[lang][key] || TRANSLATIONS.en[key];
+}
+
+export function translateNeedLevel(
+  level: 'Critical' | 'High' | 'Moderate' | 'Low',
+  lang: Language
+): string {
+  if (lang === 'en') return level;
+  const map: Record<string, string> = {
+    Critical: 'অতি জরুরি',
+    High: 'উচ্চ',
+    Moderate: 'মাঝারি',
+    Low: 'কম',
+  };
+  return map[level] || level;
 }

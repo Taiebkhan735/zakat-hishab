@@ -5,17 +5,16 @@ import type {
   PersonRecord,
   PriceSettings,
 } from '../types/zakat';
-import { formatIsoDate } from '../utils/hijri';
+import { formatIsoDate, getDhakaTodayNoon } from '../utils/hijri';
 
-function daysAgoIso(days: number): string {
-  const d = new Date();
-  d.setDate(d.getDate() - days);
-  return formatIsoDate(d);
+function daysAgoDhaka(days: number): string {
+  const d = getDhakaTodayNoon();
+  return formatIsoDate(new Date(d.getTime() - days * 86_400_000));
 }
 
 export const DEFAULT_PRICES: PriceSettings = {
-  goldPricePerGramBDT: 12850, // ~ ৳1,50,000 per bhori (11.664g)
-  silverPricePerGramBDT: 195, // ~ ৳2,275 per bhori -> Silver Nisab (612.36g) ≈ ৳1,19,410
+  goldPricePerGramBDT: 12850,
+  silverPricePerGramBDT: 195,
   usdToBdt: 120,
   sarToBdt: 32,
   lastUpdated: new Date().toISOString(),
@@ -24,7 +23,7 @@ export const DEFAULT_PRICES: PriceSettings = {
 
 export const DEFAULT_RULES: EligibilityRules = {
   madhhab: 'hanafi',
-  nisabStandard: 'silver', // Bangladesh / Hanafi default (612.36g silver)
+  nisabStandard: 'silver',
   zakatRate: 0.025,
   allowNonMuslimRecipients: false,
   allowSayyidRecipients: false,
@@ -47,7 +46,29 @@ export const DEFAULT_CALCULATOR_INPUT: CalculatorInput = {
   billsDue: 18000,
   loansDueThisYear: 60000,
   nisabStandard: 'silver',
-  hawlStartDate: daysAgoIso(365),
+  hawlStartDate: daysAgoDhaka(365),
+  isMuslim: true,
+  isAdultSaneFree: true,
+  ushrProduceValue: 0,
+  ushrIrrigation: 'natural',
+};
+
+export const EMPTY_CALCULATOR_INPUT: CalculatorInput = {
+  personName: '',
+  cashInHand: 0,
+  bankBalance: 0,
+  goldGrams: 0,
+  goldKarat: 22,
+  silverGrams: 0,
+  businessInventory: 0,
+  receivables: 0,
+  investments: 0,
+  otherAssets: 0,
+  immediateDebts: 0,
+  billsDue: 0,
+  loansDueThisYear: 0,
+  nisabStandard: 'silver',
+  hawlStartDate: daysAgoDhaka(365),
   isMuslim: true,
   isAdultSaneFree: true,
   ushrProduceValue: 0,
@@ -68,7 +89,7 @@ export const SEED_PEOPLE: PersonRecord[] = [
     isAdultSaneFree: true,
     relationToPayer: 'none',
     asnafCategory: 'none',
-    hawlStartDate: daysAgoIso(370),
+    hawlStartDate: daysAgoDhaka(370),
     occupation: 'Textile Trader',
     area: 'Dhanmondi, Dhaka',
     notes: 'Annual zakat calculated every Ramadan',
@@ -93,7 +114,7 @@ export const SEED_PEOPLE: PersonRecord[] = [
     isAdultSaneFree: true,
     relationToPayer: 'none',
     asnafCategory: 'none',
-    hawlStartDate: daysAgoIso(340), // Hawl completes in ~14 days -> triggers Hawl alert!
+    hawlStartDate: daysAgoDhaka(340),
     occupation: 'Physician',
     area: 'Uttara, Dhaka',
     notes: 'Hawl due soon — prepare annual settlement',
@@ -118,7 +139,7 @@ export const SEED_PEOPLE: PersonRecord[] = [
     isAdultSaneFree: true,
     relationToPayer: 'none',
     asnafCategory: 'none',
-    hawlStartDate: daysAgoIso(382),
+    hawlStartDate: daysAgoDhaka(382),
     occupation: 'Hardware Merchant',
     area: 'Agrabad, Chattogram',
     notes: 'Business inventory audited last month',
@@ -143,7 +164,7 @@ export const SEED_PEOPLE: PersonRecord[] = [
     isAdultSaneFree: true,
     relationToPayer: 'none',
     asnafCategory: 'none',
-    hawlStartDate: daysAgoIso(335), // Hawl completes in ~19 days -> triggers Hawl alert!
+    hawlStartDate: daysAgoDhaka(335),
     occupation: 'Software Engineer',
     area: 'Mirpur, Dhaka',
     notes: 'Savings + gold jewelry above Nisab',
@@ -168,7 +189,7 @@ export const SEED_PEOPLE: PersonRecord[] = [
     isAdultSaneFree: true,
     relationToPayer: 'none',
     asnafCategory: 'none',
-    hawlStartDate: daysAgoIso(195), // Above Nisab, Hawl incomplete -> Neither
+    hawlStartDate: daysAgoDhaka(195),
     occupation: 'Pharmacist',
     area: 'Sylhet Sadar',
     notes: 'Reached Nisab 6 months ago; Hawl not yet complete',
@@ -317,7 +338,7 @@ export const SEED_DISTRIBUTIONS: DistributionRecord[] = [
     recipientName: 'Rahima Khatun (Widow)',
     category: 'fuqara',
     amount: 32000,
-    date: daysAgoIso(18),
+    date: daysAgoDhaka(18),
     method: 'bKash / Nagad',
     note: 'Monthly family stipend & school fees',
   },
@@ -329,7 +350,7 @@ export const SEED_DISTRIBUTIONS: DistributionRecord[] = [
     recipientName: 'Abdul Kader Mia',
     category: 'gharimin',
     amount: 45000,
-    date: daysAgoIso(12),
+    date: daysAgoDhaka(12),
     method: 'Bank Transfer',
     note: 'Hospital debt relief installment',
   },
@@ -341,7 +362,7 @@ export const SEED_DISTRIBUTIONS: DistributionRecord[] = [
     recipientName: 'Salma Begum',
     category: 'masakin',
     amount: 24000,
-    date: daysAgoIso(9),
+    date: daysAgoDhaka(9),
     method: 'Cash',
     note: 'House rent & winter food package',
   },
@@ -353,7 +374,7 @@ export const SEED_DISTRIBUTIONS: DistributionRecord[] = [
     recipientName: 'Hafiz Zakir Hossain',
     category: 'fisabilillah',
     amount: 18000,
-    date: daysAgoIso(5),
+    date: daysAgoDhaka(5),
     method: 'bKash / Nagad',
     note: 'Books & meals for maktab students',
   },
@@ -365,30 +386,8 @@ export const SEED_DISTRIBUTIONS: DistributionRecord[] = [
     recipientName: 'Jubayer Ahmed (Traveler)',
     category: 'ibn_sabil',
     amount: 8500,
-    date: daysAgoIso(2),
+    date: daysAgoDhaka(2),
     method: 'Cash',
     note: 'Return bus fare & emergency lodging',
   },
 ];
-
-// Historical baseline points for Month / Year trend charts (canonical BDT)
-export const HISTORICAL_CHART_SERIES = {
-  month: [
-    { label: 'W1', collected: 18500, distributed: 12000 },
-    { label: 'W2', collected: 26000, distributed: 19500 },
-    { label: 'W3', collected: 22500, distributed: 28000 },
-    { label: 'W4', collected: 38000, distributed: 24500 },
-    { label: 'W5', collected: 31000, distributed: 33000 },
-    { label: 'W6', collected: 44000, distributed: 37500 },
-  ],
-  year: [
-    { label: 'Muh', collected: 45000, distributed: 32000 },
-    { label: 'Saf', collected: 52000, distributed: 41000 },
-    { label: 'Rab I', collected: 38000, distributed: 36000 },
-    { label: 'Rab II', collected: 64000, distributed: 51000 },
-    { label: 'Jum I', collected: 58000, distributed: 48000 },
-    { label: 'Raj', collected: 88000, distributed: 72000 },
-    { label: 'Sha', collected: 112000, distributed: 94000 },
-    { label: 'Ram', collected: 195000, distributed: 162000 },
-  ],
-};

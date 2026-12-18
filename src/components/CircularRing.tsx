@@ -9,6 +9,7 @@ interface CircularRingProps {
   size?: number;
   strokeWidth?: number;
   lang?: Language;
+  label?: string;
 }
 
 export const CircularRing: React.FC<CircularRingProps> = ({
@@ -18,21 +19,26 @@ export const CircularRing: React.FC<CircularRingProps> = ({
   size = 92,
   strokeWidth = 7.5,
   lang = 'en',
+  label,
 }) => {
-  const clamped = Math.max(0, Math.min(100, percentage));
+  const safe = Number.isFinite(percentage) ? percentage : 0;
+  const clamped = Math.max(0, Math.min(100, safe));
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
   const dashOffset = circumference - (clamped / 100) * circumference;
 
   const formatted = `${clamped.toFixed(2)}%`;
   const display = lang === 'bn' ? toBengaliDigits(formatted) : formatted;
+  const ariaLabel = label ? `${display} — ${label}` : display;
 
   return (
     <div
+      role="img"
+      aria-label={ariaLabel}
       className="relative inline-flex items-center justify-center shrink-0"
       style={{ width: size, height: size }}
     >
-      <svg width={size} height={size} className="-rotate-90">
+      <svg width={size} height={size} className="-rotate-90" aria-hidden="true">
         <circle
           cx={size / 2}
           cy={size / 2}
