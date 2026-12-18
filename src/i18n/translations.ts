@@ -113,7 +113,7 @@ export const TRANSLATIONS = {
     editPrices: 'দর পরিবর্তন',
     fetchLive: 'লাইভ দর আনুন',
     lastUpdated: 'সর্বশেষ আপডেট',
-    goldPerGram: 'স্বর্ণ (২৪ ক্যারেট / গ্রাম)',
+    goldPerGram: 'স্বর্ণ (২৪K / গ্রাম)',
     silverPerGram: 'রূপা (/ গ্রাম)',
     nisabSilver: 'নেসাব (রূপা ৬১২.৩৬ গ্রাম)',
     nisabGold: 'নেসাব (স্বর্ণ ৮৭.৪৮ গ্রাম)',

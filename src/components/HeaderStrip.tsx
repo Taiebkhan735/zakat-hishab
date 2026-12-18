@@ -192,22 +192,28 @@ export const HeaderStrip: React.FC<HeaderStripProps> = ({
             {editError && <p className="text-xs font-medium text-rose-600">{editError}</p>}
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-5 gap-y-3 flex-1 min-w-0">
-            <div className="min-w-0">
-              <p className="text-[11px] text-slate-500 font-medium truncate">{t(lang, 'goldPerGram')}</p>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-nowrap lg:items-center lg:justify-between gap-x-3 xl:gap-x-4 gap-y-3 flex-1 min-w-0">
+            <div className="shrink-0">
+              <p className="text-[11px] text-slate-500 font-medium whitespace-nowrap">
+                {t(lang, 'goldPerGram')}
+              </p>
               <p className="text-sm font-semibold text-slate-800 mt-0.5 whitespace-nowrap">
                 {formatMoney(prices.goldPricePerGramBDT, currency, prices, lang)}
               </p>
             </div>
-            <div className="min-w-0">
-              <p className="text-[11px] text-slate-500 font-medium truncate">{t(lang, 'silverPerGram')}</p>
+            <div className="shrink-0">
+              <p className="text-[11px] text-slate-500 font-medium whitespace-nowrap">
+                {t(lang, 'silverPerGram')}
+              </p>
               <p className="text-sm font-semibold text-slate-800 mt-0.5 whitespace-nowrap">
                 {formatMoney(prices.silverPricePerGramBDT, currency, prices, lang)}
               </p>
             </div>
-            <div className="min-w-0">
-              <p className="text-[11px] text-slate-500 font-medium truncate">{t(lang, 'nisabSilver')}</p>
-              <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
+            <div className="shrink-0">
+              <p className="text-[11px] text-slate-500 font-medium whitespace-nowrap">
+                {t(lang, 'nisabSilver')}
+              </p>
+              <div className="flex items-center gap-1.5 mt-0.5 flex-nowrap">
                 <span className="text-sm font-semibold text-slate-800 whitespace-nowrap">
                   {formatMoney(silverNisabBDT, currency, prices, lang)}
                 </span>
@@ -221,24 +227,28 @@ export const HeaderStrip: React.FC<HeaderStripProps> = ({
                 />
               </div>
             </div>
-            <div className="min-w-0">
-              <p className="text-[11px] text-slate-500 font-medium truncate">{t(lang, 'nisabGold')}</p>
+            <div className="shrink-0">
+              <p className="text-[11px] text-slate-500 font-medium whitespace-nowrap">
+                {t(lang, 'nisabGold')}
+              </p>
               <p className="text-sm font-semibold text-slate-800 mt-0.5 whitespace-nowrap">
                 {formatMoney(goldNisabBDT, currency, prices, lang)}
               </p>
             </div>
-            <div className="min-w-0">
-              <p className="text-[11px] text-slate-500 font-medium truncate">{t(lang, 'zakatRateLabel')}</p>
+            <div className="shrink-0">
+              <p className="text-[11px] text-slate-500 font-medium whitespace-nowrap">
+                {t(lang, 'zakatRateLabel')}
+              </p>
               <p className="text-sm font-semibold text-slate-800 mt-0.5 whitespace-nowrap">
                 {lang === 'bn' ? `${toBengaliDigits('2.5')}%` : '2.5%'}
               </p>
             </div>
-            <div className="min-w-0">
-              <p className="text-[11px] text-slate-500 font-medium flex items-center gap-1 truncate">
+            <div className="shrink-0">
+              <p className="text-[11px] text-slate-500 font-medium flex items-center gap-1 whitespace-nowrap">
                 <Calendar className="w-3 h-3 text-slate-400 shrink-0" aria-hidden="true" />
-                <span className="truncate">{t(lang, 'hijriDateLabel')}</span>
+                <span>{t(lang, 'hijriDateLabel')}</span>
               </p>
-              <p className="text-xs sm:text-[13px] font-semibold text-slate-800 mt-0.5 leading-snug">
+              <p className="text-xs sm:text-[13px] font-semibold text-slate-800 mt-0.5 whitespace-nowrap">
                 {hijriToday.formatted}
               </p>
             </div>

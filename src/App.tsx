@@ -213,7 +213,7 @@ export function App() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-8 flex-1 flex flex-col gap-5">
+      <div className="w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-8 flex-1 flex flex-col gap-5">
         {/* Top Navigation Bar */}
         <header className="relative flex flex-wrap items-center justify-between gap-3">
           {/* Brand + Desktop Tabs */}

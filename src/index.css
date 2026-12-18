@@ -2,7 +2,12 @@
 
 @layer base {
   :root {
-    --font-sans: 'Poppins', 'Hind Siliguri', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'Poppins', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html[lang='bn'] body {
+    font-family: 'Poppins', 'Noto Sans Bengali', sans-serif;
+    letter-spacing: 0;
   }
 
   html,
